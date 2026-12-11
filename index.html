@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Web Design by Laurie · Création de sites internet dans l'Aude</title>
+<meta name="description" content="Laurie, créatrice de sites internet dans l'Aude : boutiques en ligne et sites vitrines sur mesure pour artisans, créateurs et indépendants. Design, référencement, maintenance et accompagnement.">
+<link rel="canonical" href="https://webdesignbylaurie.fr/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fffcfa">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Web Design by Laurie">
+<meta property="og:title" content="Web Design by Laurie · Création de sites internet">
+<meta property="og:description" content="Boutiques en ligne et sites vitrines sur mesure pour les artisans, les créateurs et les indépendants.">
+<meta property="og:url" content="https://webdesignbylaurie.fr/">
+<meta property="og:image" content="https://webdesignbylaurie.fr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Web Design by Laurie, création de sites internet dans l'Aude">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("polices/bricolage-grotesque.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Figtree";src:url("polices/figtree.woff") format("woff");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Allura";src:url("polices/allura.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+</style>
+<link rel="preload" href="polices/figtree.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="polices/bricolage-grotesque.woff" as="font" type="font/woff" crossorigin>
+<style>
+/* Mise en page : une colonne aérée, bandes pastel alternées, vignettes en fenêtres de navigateur */
+:root{
+  color-scheme:light;
+  --bg:#fffcfa;        /* blanc chaud */
+  --bar:#f6dfdc;       /* bandeau d'en-tête : rose très pâle */
+  --bar-ink:#5f493e;   /* texte du bandeau, plus foncé pour bien se lire */
+  --bg-alt:#f8f0ea;    /* beige clair */
+  --rose:#f3d5d3;      /* rose pastel */
+  --rose-deep:#c98d8b; /* rose plus soutenu pour les accents */
+  --taupe:#b19e92;     /* taupe (décors) */
+  --label:#7d675a;     /* petits titres, un peu plus lisibles */
+  --ink:#7a6458;       /* texte : marron clair */
+  --muted:#7b685d;
+  --line:#e4d8cf;
+  --card:#fffdfb;
+  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body:"Figtree", "Segoe UI", system-ui, sans-serif;
+}
+/* Le site garde volontairement ses couleurs claires, même si l'appareil est en mode sombre */
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.65}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#5f493e;padding:.6rem 1rem;border-radius:0 0 10px 0;z-index:20;font-weight:600}.skip:focus{left:0}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(3.5rem,8vw,6rem)}
+.band.alt{background:var(--bg-alt)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--label);font-weight:600}
+.section-head{display:grid;gap:.75rem;margin-bottom:2.5rem;max-width:40rem}
+.section-head h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:600}
+.section-head p{color:var(--muted)}
+
+/* En-tête */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bar)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bar) 94%,transparent);color:var(--bar-ink);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--rose-deep) 35%,transparent)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.9rem}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;background:#fff;color:#7a6458;border:1px solid color-mix(in srgb,var(--rose-deep) 28%,transparent);border-radius:16px;padding:.35rem 1.05rem .35rem .6rem}
+.logo svg{width:44px;height:44px;flex:none}
+.logo .lt{display:flex;flex-direction:row;align-items:baseline;gap:.45rem;white-space:nowrap}
+.logo .w{font-family:var(--display);font-weight:700;font-size:1.02rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+.logo .s{font-family:"Allura","Brush Script MT",cursive;font-size:1.7rem;line-height:.85}
+.flogo{display:grid;justify-items:center;gap:8px;width:100%;padding-bottom:1.5rem;margin-bottom:.5rem;border-bottom:1px solid var(--line)}
+.flogo svg{width:64px;height:64px}
+.flogo .w{font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);line-height:1.1}
+.flogo .s{font-family:"Allura","Brush Script MT",cursive;font-size:2rem;line-height:.8;color:var(--ink)}
+.nav ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--bar-ink)}
+.nav ul a:hover{color:#3f2e26;text-decoration:underline;text-underline-offset:.3em}
+.menu-btn{display:none;align-items:center;gap:.45rem;padding:.55rem .9rem;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;min-height:44px}
+.menu-btn i{display:grid;gap:3px}
+.menu-btn i b{display:block;width:16px;height:2px;border-radius:2px;background:var(--ink)}
+@media (max-width:640px){
+  .nav{position:relative;flex-wrap:wrap;gap:.6rem}
+  .logo{gap:.5rem;padding:.3rem .75rem .3rem .45rem}
+  .logo svg{width:34px;height:34px}
+  .logo .w{font-size:.74rem}
+  .logo .s{font-size:1.25rem}
+  .menu-btn{padding:.5rem .8rem}
+  .menu-btn{display:inline-flex}
+  .nav ul{display:none;flex-direction:column;gap:0;width:100%;padding-block:.4rem .6rem}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:.75rem .2rem;border-top:1px solid color-mix(in srgb,var(--rose-deep) 30%,transparent);font-size:1.05rem;color:var(--bar-ink)}
+}
+
+/* Accueil */
+.hero{padding-block:clamp(3.5rem,9vw,7rem) clamp(3rem,6vw,5rem)}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.5rem,6.5vw,4.4rem);font-weight:700;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--rose-deep)}
+.hero p.lead{margin-top:1.4rem;font-size:1.2rem;color:var(--muted);max-width:32rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);font-size:1rem;cursor:pointer;font-family:var(--body);background:none;color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:100%}
+.hero-art{aspect-ratio:auto;padding:4% 0 8%}
+.hero-art .halo{position:absolute;inset:0 6% 10% 10%;border-radius:40% 60% 55% 45%;background:var(--rose);opacity:.55}
+.shadow{box-shadow:0 22px 44px -22px rgba(90,60,50,.38)}
+/* Ordinateur : une boutique en ligne complète */
+.desk{position:relative;width:88%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.desk .bar{display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+.desk .bar i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.desk .url{margin-left:8px;flex:1;max-width:55%;font-size:.62rem;color:var(--muted);background:var(--card);border-radius:999px;padding:2px 10px;white-space:nowrap;overflow:hidden}
+.desk .page{padding:5% 6%;display:grid;gap:.7rem}
+.d-nav{display:flex;align-items:center;gap:6%}
+.d-nav .lg{display:grid;grid-template-columns:repeat(2,7px);gap:2px}
+.d-nav .lg i{width:7px;height:7px;border-radius:2px;background:var(--rose)}
+.d-nav .lg i:nth-child(4){background:var(--rose-deep)}
+.d-nav .lk{display:flex;gap:8px;flex:1}
+.d-nav .lk b{height:5px;width:22px;border-radius:3px;background:var(--line)}
+.d-nav .cart{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--taupe);position:relative}
+.d-nav .cart::after{content:"2";position:absolute;top:-7px;right:-7px;width:11px;height:11px;border-radius:50%;background:var(--rose-deep);color:#fff;font-size:7px;line-height:11px;text-align:center;font-weight:700}
+.d-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:6%;align-items:center}
+.d-hero .tx{display:grid;gap:5px}
+.d-hero .tx b{height:7px;border-radius:4px;background:var(--ink);opacity:.75}
+.d-hero .tx b:nth-child(2){width:75%}
+.d-hero .tx s{height:4px;width:85%;border-radius:3px;background:var(--line)}
+.d-hero .tx u{margin-top:4px;width:48%;height:12px;border-radius:999px;background:var(--rose-deep)}
+.d-hero .img{aspect-ratio:4/3;border-radius:10px;background:linear-gradient(150deg,#f6dcd9,#e9cfc2 60%,#d9c3b5);position:relative;overflow:hidden}
+.d-hero .img::before{content:"";position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:#fbefe9;top:16%;right:16%}
+.d-hero .img::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30%;height:65%;border-radius:50%;background:#c9b2a4}
+.d-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.d-grid div{display:grid;gap:4px}
+.d-grid em{aspect-ratio:1;border-radius:8px;background:var(--bg-alt)}
+.d-grid div:nth-child(2) em{background:var(--rose)}
+.d-grid b{height:4px;width:80%;border-radius:3px;background:var(--line)}
+.d-grid s{height:4px;width:40%;border-radius:3px;background:var(--rose-deep);opacity:.7}
+/* Téléphone : la même boutique, adaptée */
+.phone{position:absolute;right:0;bottom:0;width:30%;border:1.5px solid var(--line);border-radius:22px;background:var(--card);padding:10px 8px 12px;display:grid;gap:7px}
+.phone .notch{justify-self:center;width:32%;height:5px;border-radius:999px;background:var(--line)}
+.phone em{aspect-ratio:4/3;border-radius:10px;background:linear-gradient(150deg,#f6dcd9,#d9c3b5)}
+.phone b{height:5px;border-radius:3px;background:var(--ink);opacity:.7;width:80%}
+.phone s{height:4px;border-radius:3px;background:var(--line);width:60%}
+.phone u{height:14px;border-radius:999px;background:var(--rose-deep)}
+.phone .two{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.phone .two i{aspect-ratio:1;border-radius:6px;background:var(--bg-alt)}
+/* Étiquettes : design, référencement */
+.chip{position:absolute;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;display:grid;gap:5px;font-size:.66rem;color:var(--muted);font-weight:600}
+.chip.palette{top:0;right:2%}
+.chip.palette div{display:flex;gap:4px}
+.chip.palette i{width:14px;height:14px;border-radius:50%}
+.chip.seo{left:-2%;bottom:6%;min-width:42%}
+.chip.seo .q{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-weight:500}
+.chip.seo .q::before{content:"";width:7px;height:7px;border:1.5px solid var(--taupe);border-radius:50%}
+.chip.seo .r{display:flex;align-items:center;gap:6px;color:var(--ink)}
+.chip.seo .r span{background:var(--rose);border-radius:5px;padding:1px 6px;font-weight:700}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-art{max-width:440px;margin:0 auto;width:100%}}
+
+/* Services */
+.styles{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.styles span{padding:.45rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:.95rem;font-weight:500}
+.legal{font-size:.82rem}
+.legal-links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.88rem}
+.legal-links a{color:var(--muted)}
+.form-note{grid-column:1/-1;font-size:.85rem;color:var(--muted);margin-top:-.2rem}
+.form-note a{color:var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Réalisations */
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.work{display:grid;gap:1rem;text-decoration:none;color:inherit}
+.thumb{border-radius:16px;border:1.5px solid var(--line);background:var(--card);overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.work:hover .thumb{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(80,50,40,.45)}
+.thumb .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:.72rem;color:var(--muted)}
+.thumb .bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.thumb .bar span{margin-left:.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen{aspect-ratio:4/3;padding:1.4rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;position:relative}
+.screen .brand{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1}
+.screen .sub{font-size:.85rem;opacity:.85}
+.screen .pill{position:absolute;top:1.1rem;left:1.4rem;font-size:.7rem;padding:.2rem .6rem;border-radius:999px;background:rgba(255,255,255,.6);color:#7a6458;font-weight:600}
+.s-crea{background:linear-gradient(160deg,#f6dcd9,#efc6c3);color:#7a5450}
+.screen.shot{padding:0;display:block;overflow:hidden;container-type:size;background:#f5eee2}
+.screen.shot img{display:block;width:100%;height:auto;transform:translateY(0);transition:transform 1s ease}
+@media (hover:hover){.work:hover .screen.shot img,.work:focus-visible .screen.shot img{transform:translateY(calc(-100% + 100cqh));transition:transform var(--dur,24s) cubic-bezier(.45,.05,.55,.95)}}
+@media (prefers-reduced-motion:reduce){.work:hover .screen.shot img,.work:focus-visible .screen.shot img{transform:none}}
+.s-dje{background:linear-gradient(160deg,#e6ddd5,#cfc2b7);color:#6b5a4f}
+.s-prev{background:linear-gradient(160deg,#efe9df,#ddd1c1);color:#6b5a4f}
+.work h3{font-size:1.2rem;font-weight:600}
+.work p{color:var(--muted);font-size:.96rem}
+.work .go{font-weight:600;font-size:.92rem;color:#9c5956}
+.works-nav{display:none;gap:.5rem;justify-content:flex-end;margin-top:1rem}
+.works-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1.1rem;cursor:pointer}
+@media (max-width:640px){
+  .works{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;padding-bottom:.5rem;min-width:0}
+  .work{flex:0 0 80%;scroll-snap-align:start;min-width:0}
+  .works-nav{display:flex}
+}
+
+/* Méthode */
+.tarifs{margin-top:4rem;padding-top:3rem;border-top:1px solid var(--line)}
+.tarifs-head{text-align:center;max-width:36rem;margin:0 auto 2rem}
+.tarifs-head h3{font-family:var(--display);font-size:clamp(1.5rem,3vw,2rem);font-weight:600;margin:.3rem 0 0}
+.tarif-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.tarif{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.6rem 1.5rem;display:flex;flex-direction:column;gap:.5rem;text-align:center}
+.tarif h4{font-family:var(--display);font-size:1.15rem;font-weight:600;margin:0}
+.tarif .from{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--label);font-weight:600;margin-top:auto;padding-top:.8rem}
+.tarif .px{font-family:var(--display);font-size:2.1rem;font-weight:700;color:var(--ink);line-height:1}
+.tarif p{color:var(--muted);font-size:.95rem;margin:0}
+.tarif-note{text-align:center;color:var(--muted);font-size:.9rem;max-width:44rem;margin:1.6rem auto 0}
+@media (max-width:760px){.tarif-grid{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;gap:.5rem;align-content:start;padding-top:1.2rem;border-top:2px solid var(--rose-deep);counter-increment:s}
+.steps li::before{content:"Étape " counter(s);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);font-weight:600}
+.steps h3{font-size:1.15rem;font-weight:600}
+.steps p{color:var(--muted);font-size:.96rem}
+@media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* À propos */
+.about{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center}
+.portrait{width:200px;height:200px;border-radius:50%;object-fit:cover;background:var(--rose);border:6px solid var(--rose);box-shadow:0 18px 36px -20px rgba(90,60,50,.45);max-width:100%}
+.about-text{display:grid;gap:1rem;max-width:38rem}
+.about-text h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:600}
+.about-text p{color:var(--muted)}
+@media (max-width:640px){.about{grid-template-columns:1fr;gap:1.8rem}.portrait{width:150px;height:150px}}
+
+/* Contact */
+.contact{background:var(--rose);border-radius:28px;padding:clamp(2rem,6vw,4rem);display:grid;gap:1.2rem;text-align:left}
+.contact h2{font-size:clamp(2rem,5vw,3rem);font-weight:700}
+.contact p{max-width:34rem;color:var(--ink);opacity:.85}
+.mail-row{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin-top:.5rem}
+.mail{font-family:var(--display);font-size:clamp(1.15rem,3.5vw,1.6rem);font-weight:600;user-select:all;word-break:break-all}
+.copied{font-size:.9rem;font-weight:600;color:var(--ink)}
+.form{background:var(--card);border-radius:20px;padding:clamp(1.4rem,4vw,2.2rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.2rem;margin-top:1rem}
+.field{display:grid;gap:.4rem;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600;font-size:.92rem}
+.field label small{font-weight:400;color:var(--muted)}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:.75rem .9rem;width:100%}
+.field textarea{min-height:8rem;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--rose-deep)}
+.checks{display:flex;flex-wrap:wrap;gap:.5rem}
+.checks label{display:inline-flex;align-items:center;gap:.4rem;font-weight:500;font-size:.95rem;padding:.45rem .85rem;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg)}
+.checks input{accent-color:var(--rose-deep);width:auto}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.form-msg{font-size:.95rem;color:var(--ink)}
+.form-or{margin-top:1.2rem;font-size:.95rem}
+@media (max-width:640px){.form{grid-template-columns:1fr}}
+@media (max-width:640px){#contact .wrap{padding-left:8px;padding-right:8px}.contact{padding:1.6rem .6rem;border-radius:22px;gap:1rem}.contact>.eyebrow,.contact>h2,.contact>p,.contact .mail-row{padding-left:.7rem;padding-right:.7rem}.form{padding:1.2rem 1rem;border-radius:16px}}
+
+footer{padding-block:2.5rem;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+
+/* Prestations : mosaïque douce */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.1rem}
+.tile{grid-column:span 2;display:grid;gap:1rem;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:.8rem .8rem 1.5rem;transition:transform .35s ease,box-shadow .35s ease}
+.tile.t1,.tile.t2{grid-column:span 3}
+.tile:hover{transform:translateY(-4px);box-shadow:0 26px 44px -30px rgba(80,50,40,.5)}
+.tx{padding:0 .8rem;display:grid;gap:.45rem}
+.lab{display:flex;align-items:center;gap:.6rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--label);font-weight:600}
+.lab .n{font-family:var(--display);font-size:.8rem;letter-spacing:0;color:#9c5956}
+.tile h3{font-size:1.35rem;font-weight:600}
+.tile p{color:var(--muted)}
+.ill{display:block;width:100%;height:auto;border-radius:18px;background:var(--bg-alt)}
+.ill *{transform-box:fill-box}
+.ill .cursor{transform:translate(72px,104px);animation:cur 6s ease infinite}
+.bento:not(.live) .ill *{animation-play-state:paused}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.tile.t1,.tile.t2{grid-column:span 1}.tile.t5{grid-column:span 2}}
+@media (max-width:620px){.bento{grid-template-columns:1fr}.tile,.tile.t1,.tile.t2,.tile.t5{grid-column:span 1}}
+@keyframes build{0%,4%{opacity:0;transform:translateY(8px)}16%,84%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes grow{0%,4%{transform:scaleX(0)}18%,84%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
+@keyframes pop{0%,6%{transform:scale(0)}14%{transform:scale(1.15)}20%,84%{transform:scale(1)}96%,100%{transform:scale(0)}}
+@keyframes cur{0%,8%{opacity:0;transform:translate(190px,124px)}20%{opacity:1}52%,66%{opacity:1;transform:translate(70px,104px)}58%{transform:translate(70px,106px)}88%{opacity:1}100%{opacity:0;transform:translate(70px,104px)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes swing{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes rise{0%,15%{opacity:0;transform:translateY(16px) scale(.85)}32%,68%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateY(-14px)}}
+@keyframes draw{0%,8%{stroke-dashoffset:1}40%,84%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:1}}
+@keyframes type{0%,6%{transform:scaleX(1)}28%,90%{transform:scaleX(0)}98%,100%{transform:scaleX(1)}}
+@keyframes climb{0%,26%{transform:translateY(54px)}52%,88%{transform:translateY(0)}98%,100%{transform:translateY(54px)}}
+@keyframes down{0%,26%{transform:translateY(-27px)}52%,88%{transform:translateY(0)}98%,100%{transform:translateY(-27px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tick{0%,8%{stroke-dashoffset:1}22%,86%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:1}}
+/* FAQ et avis */
+#faq .section-head,#avis .section-head{margin-inline:auto;text-align:center;justify-items:center}
+.faq,.avis-form{margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.faq{display:grid;gap:.75rem;max-width:46rem}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 1.3rem}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.05rem 0;font-family:var(--display);font-weight:600;font-size:1.12rem;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rose);color:var(--ink);font-family:var(--body);font-weight:600;line-height:1;transition:transform .25s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:2px solid var(--rose-deep);outline-offset:2px;border-radius:8px}
+.faq details p{color:var(--muted);padding:0 0 1.2rem;max-width:40rem}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;margin-bottom:1.6rem}
+.review{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.4rem;display:grid;gap:.7rem;align-content:start}
+.review .stars-out{color:var(--rose-deep);letter-spacing:.1em}
+.review blockquote{margin:0;color:var(--ink)}
+.review cite{font-style:normal;font-weight:600;font-size:.92rem}
+.review cite small{display:block;font-weight:400;color:var(--muted)}
+.avis-form{max-width:46rem}
+fieldset.stars{border:0;padding:0;margin:0}
+.stars legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:.3rem}
+.starrow{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;position:relative}
+.starrow input{position:absolute;opacity:0;width:1px;height:1px}
+.starrow label{font-size:2rem;line-height:1;color:var(--line);cursor:pointer;padding:0 .12rem}
+.starrow label:hover,.starrow label:hover ~ label,.starrow input:checked ~ label{color:var(--rose-deep)}
+.starrow input:focus-visible + label{outline:2px solid var(--rose-deep);outline-offset:2px;border-radius:6px}
+.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;grid-column:1/-1}
+.consent input{margin-top:.25rem;flex:none}
+@media (max-width:640px){.avis-form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.ill *{animation:none!important}.tile{transition:none!important}.btn:hover,.work:hover .thumb{transform:none}}
+@media(max-width:380px){.logo{gap:.35rem;padding:.25rem .55rem .25rem .35rem}.logo svg{width:28px;height:28px}.logo .w{font-size:.62rem;letter-spacing:.04em}.logo .s{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#accueil" aria-label="Web Design by Laurie, accueil"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="8" width="30" height="30" rx="8" fill="#f1e8e1"/><rect x="45" y="8" width="30" height="30" rx="8" fill="#f3d5d3"/><rect x="82" y="8" width="30" height="30" rx="8" fill="#f1e8e1"/><rect x="8" y="45" width="30" height="30" rx="8" fill="#f3d5d3"/><rect x="45" y="45" width="30" height="30" rx="8" fill="#b19e92"/><rect x="82" y="45" width="30" height="30" rx="8" fill="#f3d5d3"/><rect x="8" y="82" width="30" height="30" rx="8" fill="#f1e8e1"/><rect x="45" y="82" width="30" height="30" rx="8" fill="#f3d5d3"/><rect x="88" y="88" width="30" height="30" rx="8" fill="#c98d8b"/></svg><span class="lt" aria-hidden="true"><span class="w">Web Design</span><span class="s">by Laurie</span></span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i><b></b><b></b><b></b></i>Menu</button>
+    <ul id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="hero" id="accueil">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Créatrice de sites internet dans l'Aude</p>
+        <h1>Un site <em>à votre image</em>, pensé pour vos clients.</h1>
+        <p class="lead">Je crée des boutiques en ligne et des sites vitrines sur mesure pour les artisans, les créateurs et les indépendants. Chaque site est pensé pour vous ressembler et pour être trouvé sur internet.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#realisations">Voir mes réalisations</a>
+          <a class="btn" href="#contact">Me contacter</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="desk shadow">
+          <div class="bar"><i></i><i></i><i></i><span class="url">votre-boutique.fr</span></div>
+          <div class="page">
+            <div class="d-nav"><span class="lg"><i></i><i></i><i></i><i></i></span><span class="lk"><b></b><b></b><b></b></span><span class="cart"></span></div>
+            <div class="d-hero"><div class="tx"><b></b><b></b><s></s><s></s><u></u></div><div class="img"></div></div>
+            <div class="d-grid"><div><em></em><b></b><s></s></div><div><em></em><b></b><s></s></div><div><em></em><b></b><s></s></div></div>
+          </div>
+        </div>
+        <div class="phone shadow"><span class="notch"></span><em></em><b></b><s></s><u></u><div class="two"><i></i><i></i></div></div>
+        <div class="chip palette shadow">Votre identité<div><i style="background:#f3d5d3"></i><i style="background:#c98d8b"></i><i style="background:#b19e92"></i><i style="background:#7a6458"></i></div></div>
+        <div class="chip seo shadow"><span class="q">artisan près de chez moi</span><span class="r"><span>1er</span> votre site sur Google</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Ce que je propose</p>
+        <h2>Un site qui vous ressemble, de A à Z</h2>
+        <p>Pas de modèle tout fait : chaque projet part de votre métier, de vos clients et de votre personnalité. Je choisis ensuite la plateforme la plus adaptée à votre projet, Shopify ou une autre.</p>
+      </div>
+      <div class="bento" id="bento">
+        <article class="tile t1">
+          <svg class="ill" viewBox="0 0 240 140" role="img" aria-label="Un site vitrine qui se construit à l'écran">
+                <rect x="20" y="12" width="200" height="116" rx="12" fill="#fffdfb" stroke="#e4d8cf"/>
+                <path d="M20 32V24a12 12 0 0 1 12-12h176a12 12 0 0 1 12 12v8z" fill="#f3d5d3"/>
+                <circle cx="34" cy="22" r="3" fill="#c98d8b"/><circle cx="44" cy="22" r="3" fill="#b19e92"/><circle cx="54" cy="22" r="3" fill="#fffdfb"/>
+                <rect x="34" y="46" width="100" height="12" rx="6" fill="#c98d8b" style="transform-origin:left center;animation:grow 6s ease infinite"/>
+                <rect x="34" y="66" width="84" height="6" rx="3" fill="#e4d8cf" style="animation:build 6s ease .3s infinite"/>
+                <rect x="34" y="78" width="62" height="6" rx="3" fill="#e4d8cf" style="animation:build 6s ease .5s infinite"/>
+                <rect x="34" y="96" width="50" height="16" rx="8" fill="#b19e92" style="animation:build 6s ease .8s infinite"/>
+                <g style="animation:pop 6s ease .4s infinite">
+                  <rect x="146" y="44" width="60" height="68" rx="10" fill="#f3d5d3"/>
+                  <circle cx="166" cy="62" r="7" fill="#fffdfb"/>
+                  <path d="M150 108l16-18 12 12 8-8 16 14z" fill="#c98d8b" opacity=".55"/>
+                </g>
+                <path class="cursor" d="M0 0v14l4-4 3 7 3-1-3-7h6z" fill="#7a6458" stroke="#fffdfb" stroke-width="1"/>
+              </svg>
+          <div class="tx"><span class="lab"><span class="n">01</span>Site vitrine</span><h3>Présenter votre activité</h3><p>Un site clair pour montrer vos services, vos réalisations et vos coordonnées. Idéal pour les artisans et les indépendants.</p></div>
+        </article>
+        <article class="tile t2">
+          <svg class="ill" viewBox="0 0 240 140" role="img" aria-label="Une boutique en ligne qui enregistre une vente">
+                <ellipse cx="120" cy="124" rx="50" ry="6" fill="#e4d8cf"/>
+                <path d="M104 66V52a16 16 0 0 1 32 0v14" fill="none" stroke="#b19e92" stroke-width="4" stroke-linecap="round"/>
+                <path d="M84 62h72l8 58H76z" fill="#f3d5d3" stroke="#c98d8b" stroke-width="2" stroke-linejoin="round"/><path d="M82.8 72h74.4l-1.1-10H84z" fill="#c98d8b" opacity=".35"/>
+                <path d="M120 100c-14-9-18-16-18-22a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 6-4 13-18 22z" fill="#c98d8b" style="transform-origin:center;animation:beat 1.4s ease-in-out infinite"/>
+                <g style="transform-origin:50% 0;animation:swing 2.6s ease-in-out infinite">
+                  <path d="M178 40v-8" stroke="#b19e92" stroke-width="2"/>
+                  <rect x="164" y="40" width="30" height="20" rx="5" fill="#fffdfb" stroke="#c98d8b" stroke-width="1.5"/>
+                  <text x="179" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#7a6458" font-family="Figtree,system-ui,sans-serif">29 €</text>
+                </g>
+                <g style="animation:rise 4s ease infinite">
+                  <rect x="22" y="40" width="58" height="24" rx="12" fill="#fffdfb" stroke="#c98d8b" stroke-width="1.5"/>
+                  <text x="51" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#7a6458" font-family="Figtree,system-ui,sans-serif">+1 vente</text>
+                </g>
+              </svg>
+          <div class="tx"><span class="lab"><span class="n">02</span>Boutique en ligne</span><h3>Vendre vos créations</h3><p>Une boutique prête à vendre, sur Shopify ou sur la plateforme qui vous convient : fiches produits, paiement, livraison et pages légales.</p></div>
+        </article>
+        <article class="tile t3">
+          <svg class="ill" viewBox="0 0 240 140" role="img" aria-label="Une palette de couleurs et une typographie qui se dessinent">
+                <circle cx="62" cy="40" r="17" fill="#f3d5d3" style="transform-origin:center;animation:pop 5s ease infinite"/>
+                <circle cx="104" cy="40" r="17" fill="#c98d8b" style="transform-origin:center;animation:pop 5s ease .25s infinite"/>
+                <circle cx="146" cy="40" r="17" fill="#b19e92" style="transform-origin:center;animation:pop 5s ease .5s infinite"/>
+                <circle cx="188" cy="40" r="17" fill="#7a6458" style="transform-origin:center;animation:pop 5s ease .75s infinite"/>
+                <text x="36" y="112" font-size="46" font-weight="700" fill="#7a6458" font-family="'Bricolage Grotesque',system-ui,sans-serif" style="animation:build 5s ease 1s infinite">Aa</text>
+                <path d="M112 100c10-14 20 14 30 0s20 14 30 0 18 8 28-4" fill="none" stroke="#c98d8b" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" style="animation:draw 5s ease 1s infinite"/>
+              </svg>
+          <div class="tx"><span class="lab"><span class="n">03</span>Design</span><h3>Une identité visuelle</h3><p>Couleurs, typographies, visuels et éléments graphiques pour que votre site et votre image soient cohérents.</p></div>
+        </article>
+        <article class="tile t4">
+          <svg class="ill" viewBox="0 0 240 140" role="img" aria-label="Un site qui grimpe en première position dans les résultats de recherche">
+                <rect x="24" y="14" width="192" height="26" rx="13" fill="#fffdfb" stroke="#e4d8cf"/>
+                <circle cx="42" cy="27" r="6" fill="none" stroke="#b19e92" stroke-width="2"/><path d="M46.5 31.5l5 5" stroke="#b19e92" stroke-width="2" stroke-linecap="round"/>
+                <text x="62" y="31" font-size="11.5" fill="#7a6458" font-family="Figtree,system-ui,sans-serif">artisan près de chez moi</text>
+                <rect x="60" y="18" width="150" height="18" fill="#fffdfb" style="transform-origin:right center;transform:scaleX(0);animation:type 6s ease infinite"/>
+                <rect x="24" y="81" width="192" height="22" rx="8" fill="#fffdfb" stroke="#e4d8cf" style="animation:down 6s ease infinite"/>
+                <rect x="34" y="89" width="90" height="6" rx="3" fill="#e4d8cf" style="animation:down 6s ease infinite"/>
+                <rect x="24" y="108" width="192" height="22" rx="8" fill="#fffdfb" stroke="#e4d8cf" style="animation:down 6s ease infinite"/>
+                <rect x="34" y="116" width="70" height="6" rx="3" fill="#e4d8cf" style="animation:down 6s ease infinite"/>
+                <g style="animation:climb 6s ease infinite">
+                  <rect x="24" y="108" width="192" height="22" rx="8" fill="#f3d5d3" stroke="#c98d8b" stroke-width="1.5" transform="translate(0 -54)"/>
+                  <rect x="56" y="116" width="100" height="6" rx="3" fill="#c98d8b" transform="translate(0 -54)"/>
+                  <g transform="translate(0 -54)"><circle cx="40" cy="119" r="8" fill="#c98d8b" style="transform-origin:center;animation:pop 6s ease infinite"/><text x="40" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#fffdfb" font-family="Figtree,system-ui,sans-serif">1</text></g>
+                </g>
+              </svg>
+          <div class="tx"><span class="lab"><span class="n">04</span>Référencement</span><h3>Être trouvé sur Google</h3><p>Des textes travaillés, des pages bien structurées et une présence sur Google Shopping pour attirer de nouveaux clients.</p></div>
+        </article>
+        <article class="tile t5">
+          <svg class="ill" viewBox="0 0 240 140" role="img" aria-label="Un engrenage qui tourne et des tâches de maintenance cochées">
+                <g transform="translate(66 70)">
+                  <g style="transform-origin:center;animation:spin 14s linear infinite">
+                    <circle r="31" fill="none" stroke="#b19e92" stroke-width="10" stroke-dasharray="8.1 8.1"/>
+                    <circle r="26" fill="#f3d5d3" stroke="#c98d8b" stroke-width="2"/>
+                    <circle r="9" fill="#fffdfb" stroke="#c98d8b" stroke-width="2"/>
+                  </g>
+                </g>
+                <g>
+                  <rect x="124" y="34" width="92" height="18" rx="9" fill="#fffdfb" stroke="#e4d8cf"/>
+                  <path d="M134 43l4 4 8-8" fill="none" stroke="#c98d8b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" style="animation:tick 6s ease infinite"/>
+                  <rect x="154" y="41" width="50" height="5" rx="2.5" fill="#e4d8cf"/>
+                  <rect x="124" y="61" width="92" height="18" rx="9" fill="#fffdfb" stroke="#e4d8cf"/>
+                  <path d="M134 70l4 4 8-8" fill="none" stroke="#c98d8b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" style="animation:tick 6s ease .7s infinite"/>
+                  <rect x="154" y="68" width="38" height="5" rx="2.5" fill="#e4d8cf"/>
+                  <rect x="124" y="88" width="92" height="18" rx="9" fill="#fffdfb" stroke="#e4d8cf"/>
+                  <path d="M134 97l4 4 8-8" fill="none" stroke="#c98d8b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" style="animation:tick 6s ease 1.4s infinite"/>
+                  <rect x="154" y="95" width="56" height="5" rx="2.5" fill="#e4d8cf"/>
+                </g>
+              </svg>
+          <div class="tx"><span class="lab"><span class="n">05</span>Suivi</span><h3>Faire vivre votre site</h3><p>Maintenance, mises à jour, nouvelles photos, nouveaux services : je m'occupe des changements pour que votre site reste à jour.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="realisations">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Réalisations</p>
+        <h2>Quelques sites que j'ai créés</h2>
+        <p>Trois projets, trois univers différents. Cliquez sur une vignette pour découvrir le site.</p>
+      </div>
+      <div class="works">
+        <a class="work" data-site="creaju" href="#realisations">
+          <div class="thumb">
+            <div class="bar"><i></i><i></i><i></i><span>Boutique Shopify</span></div>
+            <div class="screen shot"><img style="--dur:8s" src="apercu-creaju.jpg" width="760" height="1316" alt="Aperçu de la boutique Créa Ju'" loading="lazy"></div>
+          </div>
+          <h3>Créa Ju'</h3>
+          <p>Boutique en ligne d'accessoires faits main pour chiens et chevaux, avec un travail sur le référencement et Google Shopping.</p>
+          <span class="go">Voir le site →</span>
+        </a>
+        <a class="work" data-site="onlydje" href="#realisations">
+          <div class="thumb">
+            <div class="bar"><i></i><i></i><i></i><span>Site vitrine</span></div>
+            <div class="screen shot"><img src="apercu-onlydje.jpg" width="760" height="5032" alt="Aperçu du site Only Djé" loading="lazy"></div>
+          </div>
+          <h3>Only Djé</h3>
+          <p>Site vitrine pour un artisan en rénovation et maçonnerie, avec formulaire de contact et galerie de chantiers.</p>
+          <span class="go">Voir le site →</span>
+        </a>
+        <a class="work" data-site="prevention" href="#realisations">
+          <div class="thumb">
+            <div class="bar"><i></i><i></i><i></i><span>Site vitrine</span></div>
+            <div class="screen shot"><img style="--dur:9s" src="apercu-prevention.jpg" width="760" height="1593" alt="Aperçu du site Prévention et Formation BTP" loading="lazy"></div>
+          </div>
+          <h3>Prévention &amp; Formation BTP</h3>
+          <p>Site d'un préventeur indépendant : conseil en sécurité pour les entreprises du BTP, formations sécurité et formations au numérique.</p>
+          <span class="go">Voir le site →</span>
+        </a>
+      </div>
+      <div class="works-nav">
+        <button type="button" id="works-prev" aria-label="Réalisation précédente">←</button>
+        <button type="button" id="works-next" aria-label="Réalisation suivante">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="methode">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Comment je travaille</p>
+        <h2>De la première discussion à la mise en ligne</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>On échange</h3><p>Vous me parlez de votre activité, de vos clients et de vos envies. Je vous pose les bonnes questions.</p></li>
+        <li><h3>Le devis</h3><p>Je vous envoie un devis clair et détaillé, avec le nombre de versions et de séries de modifications inclus.</p></li>
+        <li><h3>Je propose</h3><p>Je vous présente une première version : couleurs, textes, organisation des pages.</p></li>
+        <li><h3>On ajuste</h3><p>Vous me faites vos retours et je propose une nouvelle version, autant de fois que prévu au devis, jusqu'à ce que le site vous plaise vraiment.</p></li>
+        <li><h3>Mise en ligne</h3><p>Le site est publié, visible sur ordinateur et sur téléphone, et je reste disponible pour la suite.</p></li>
+      </ol>
+      <div class="tarifs" id="tarifs">
+        <div class="tarifs-head">
+          <p class="eyebrow">Tarifs</p>
+          <h3>Des repères pour votre budget</h3>
+        </div>
+        <div class="tarif-grid">
+          <div class="tarif"><h4>Site vitrine sur mesure</h4><p>Un site conçu et codé pour vous, à l'image de votre activité.</p><span class="from">À partir de</span><span class="px">900 €</span></div>
+          <div class="tarif"><h4>Site sur plateforme</h4><p>Wix, Squarespace, WordPress… quand vous souhaitez gérer vous-même certains contenus.</p><span class="from">À partir de</span><span class="px">1 300 €</span></div>
+          <div class="tarif"><h4>Boutique Shopify</h4><p>Une boutique en ligne complète pour vendre vos produits.</p><span class="from">À partir de</span><span class="px">1 500 €</span></div>
+        </div>
+        <p class="tarif-note">Tarifs indicatifs, sans TVA (TVA non applicable, article 293 B du CGI). L'hébergement, le nom de domaine et les éventuels abonnements restent à votre charge. Le prix exact de votre projet est précisé dans un devis gratuit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap about">
+      <img class="portrait" src="portrait.jpg" width="480" height="480" alt="Laurie, créatrice de sites internet" loading="lazy">
+      <div class="about-text">
+        <p class="eyebrow">À propos</p>
+        <h2>Laurie, créatrice de sites internet</h2>
+        <p>J'accompagne les artisans, les créateurs et les petites entreprises dans la création de leur présence en ligne. Mon objectif est de concevoir des sites professionnels, lisibles et efficaces, qui reflètent fidèlement votre identité et donnent confiance à vos clients.</p>
+        <p>Je travaille en direct avec vous, à l'écoute de vos besoins. Je prends le temps de comprendre votre métier et vos attentes, puis je vous guide à chaque étape, du premier échange jusqu'à la mise en ligne et au-delà. Installée à Caunes-Minervois, dans l'Aude, je travaille à distance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions fréquentes</p>
+        <h2>Ce que l'on me demande souvent</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Comment se passe le devis ?</summary><p>Vous me parlez de votre projet par le formulaire ou par e-mail, puis je vous envoie un devis gratuit et détaillé : les prestations prévues, le prix, le nombre de propositions et de séries de modifications incluses, et les délais. Comme chaque projet est différent, le prix et les délais sont précisés dans le devis, qui est valable un mois.</p></details>
+        <details><summary>Que dois-je vous fournir ?</summary><p>Votre logo et vos photos : ce sont des éléments que vous devez me fournir. Pour les textes, je peux les rédiger pour vous à partir de nos échanges, mais c'est une prestation à part entière, qui n'est pas gratuite : elle est précisée et chiffrée dans le devis.</p></details>
+        <details><summary>Le site m'appartient-il ?</summary><p>Oui, le site est le vôtre. Une fois la prestation réglée, les droits d'utilisation vous sont transférés.</p></details>
+        <details><summary>Qui paie l'hébergement et le nom de domaine ?</summary><p>C'est vous : le nom de domaine, l'hébergement et les éventuels abonnements (par exemple Shopify) sont souscrits à votre nom, pour que vous en gardiez toujours le contrôle. Je vous aide à les choisir et à les mettre en place.</p></details>
+        <details><summary>Proposez-vous un entretien du site après la mise en ligne ?</summary><p>Oui, je propose des tarifs d'entretien de site : mises à jour, modifications, vérifications. Je m'occupe de tout pour que votre site reste à jour, selon un tarif convenu avec vous à l'avance.</p></details>
+        <details><summary>Où travaillez-vous ?</summary><p>Je suis installée à Caunes-Minervois, dans l'Aude, et je travaille à distance : par e-mail et par téléphone. Votre projet n'a donc pas besoin d'être près de chez moi.</p></details>
+        <details><summary>Pour qui travaillez-vous ?</summary><p>Uniquement pour les professionnels : artisans, créateurs, indépendants, entreprises et associations.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <p class="eyebrow">Contact</p>
+        <h2>Vous avez un projet ?</h2>
+        <p>Parlez-moi de votre activité et de vos premières idées pour votre site. Je vous recontacte rapidement.</p>
+        <form class="form" id="form" novalidate>
+          <input type="hidden" name="_subject" value="Nouvelle demande depuis le site Web Design by Laurie">
+          <div class="hp" aria-hidden="true"><label for="f-gotcha">Ne pas remplir</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <div class="field"><label for="f-nom">Nom et prénom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+          <div class="field"><label for="f-activite">Entreprise ou activité</label><input id="f-activite" name="activite" placeholder="Ex. : artisan menuisier, boutique de bijoux…"></div>
+          <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-tel">Téléphone <small>(facultatif)</small></label><input id="f-tel" name="telephone" type="tel" autocomplete="tel"></div>
+          <div class="field full"><span style="font-weight:600;font-size:.92rem">Type de projet</span>
+            <div class="checks">
+              <label><input type="checkbox" id="f-vitrine" name="projet" value="Site vitrine">Site vitrine</label>
+              <label><input type="checkbox" id="f-boutique" name="projet" value="Boutique en ligne">Boutique en ligne</label>
+              <label><input type="checkbox" id="f-refonte" name="projet" value="Refonte d'un site existant">Refonte d'un site</label>
+              <label><input type="checkbox" id="f-seo" name="projet" value="Référencement">Référencement</label>
+            </div>
+          </div>
+          <div class="field full"><label for="f-idees">Vos premières idées</label><textarea id="f-idees" name="idees" placeholder="Ce que vous faites, à qui vous vous adressez, les pages que vous imaginez, des couleurs ou des sites que vous aimez…" required></textarea></div>
+          <div class="field"><label for="f-site">Site actuel <small>(si vous en avez un)</small></label><input id="f-site" name="site_actuel" type="url" placeholder="https://"></div>
+          <div class="field"><label for="f-rappel">Comment préférez-vous être recontacté ?</label>
+            <select id="f-rappel" name="rappel"><option>Par e-mail</option><option>Par téléphone</option><option>Peu importe</option></select></div>
+          <div class="form-foot">
+            <button class="btn primary" type="submit" id="f-send">Envoyer ma demande</button>
+            <span class="form-msg" id="form-msg" role="status"></span>
+          </div>
+          <p class="form-note">Les informations envoyées servent uniquement à répondre à votre demande et à préparer un devis. Elles ne sont jamais revendues. En savoir plus : <a href="confidentialite.html">politique de confidentialité</a>.</p>
+        </form>
+        <p class="form-or">Vous préférez écrire directement ?</p>
+        <div class="mail-row">
+          <span class="mail" id="mail">webdesignbylaurie@gmail.com</span>
+          <button class="btn primary" id="copy" type="button">Copier l'adresse</button>
+          <span class="copied" id="copied" hidden>Adresse copiée</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <section class="band alt" id="avis">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Avis</p>
+        <h2 id="avis-title">Votre avis compte</h2>
+        <p id="avis-intro">Vous avez travaillé avec moi ? Racontez-moi comment s'est passée votre expérience. Avec votre accord, votre avis pourra être publié ici.</p>
+      </div>
+      <div class="reviews" id="reviews" hidden></div>
+      <form class="form avis-form" id="avis-form" novalidate>
+        <input type="hidden" name="_subject" value="Nouvel avis client depuis le site Web Design by Laurie">
+        <div class="hp" aria-hidden="true"><label for="a-gotcha">Ne pas remplir</label><input id="a-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label for="a-nom">Nom et prénom</label><input id="a-nom" name="nom" autocomplete="name" required></div>
+        <div class="field"><label for="a-activite">Entreprise ou activité</label><input id="a-activite" name="activite"></div>
+        <div class="field"><label for="a-email">E-mail <small>(non publié, pour vérifier votre avis)</small></label><input id="a-email" name="email" type="email" autocomplete="email" required></div>
+        <fieldset class="field stars"><legend>Votre note</legend>
+          <div class="starrow">
+            <input type="radio" id="st5" name="note" value="5"><label for="st5" title="5 sur 5"><span class="sr">5 sur 5</span>&#9733;</label>
+            <input type="radio" id="st4" name="note" value="4"><label for="st4" title="4 sur 5"><span class="sr">4 sur 5</span>&#9733;</label>
+            <input type="radio" id="st3" name="note" value="3"><label for="st3" title="3 sur 5"><span class="sr">3 sur 5</span>&#9733;</label>
+            <input type="radio" id="st2" name="note" value="2"><label for="st2" title="2 sur 5"><span class="sr">2 sur 5</span>&#9733;</label>
+            <input type="radio" id="st1" name="note" value="1"><label for="st1" title="1 sur 5"><span class="sr">1 sur 5</span>&#9733;</label>
+          </div>
+        </fieldset>
+        <div class="field full"><label for="a-avis">Votre avis</label><textarea id="a-avis" name="avis" required></textarea></div>
+        <label class="consent full"><input type="checkbox" name="accord_publication" value="oui" required><span>J'accepte que mon avis soit publié sur ce site, avec mon nom et mon activité.</span></label>
+        <div class="form-foot">
+          <button class="btn primary" type="submit">Envoyer mon avis</button>
+          <span class="form-msg" id="avis-msg" role="status"></span>
+        </div>
+        <p class="form-note">Les avis sont relus avant d'être publiés. Vos informations ne servent qu'à traiter votre avis : <a href="confidentialite.html">politique de confidentialité</a>.</p>
+      <p class="form-note">Règle de publication : seuls des avis de clients ayant réellement travaillé avec moi sont publiés. Ils ne sont ni rémunérés ni retouchés, et je ne fais pas de tri pour ne garder que les avis positifs. Un avis n'est refusé que s'il est injurieux, hors sujet ou s'il ne vient pas d'un client. Vous pouvez demander sa modification ou son retrait à tout moment.</p>
+      </form>
+    </div>
+  </section>
+
+<footer>
+  <div class="wrap">
+    <div class="flogo" role="img" aria-label="Logo Web Design by Laurie"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="8" width="30" height="30" rx="8" fill="#f1e8e1"/><rect x="45" y="8" width="30" height="30" rx="8" fill="#f3d5d3"/><rect x="82" y="8" width="30" height="30" rx="8" fill="#f1e8e1"/><rect x="8" y="45" width="30" height="30" rx="8" fill="#f3d5d3"/><rect x="45" y="45" width="30" height="30" rx="8" fill="#b19e92"/><rect x="82" y="45" width="30" height="30" rx="8" fill="#f3d5d3"/><rect x="8" y="82" width="30" height="30" rx="8" fill="#f1e8e1"/><rect x="45" y="82" width="30" height="30" rx="8" fill="#f3d5d3"/><rect x="88" y="88" width="30" height="30" rx="8" fill="#c98d8b"/></svg><span class="w">Web Design</span><span class="s">by Laurie</span></div>
+    <span>© 2027 Web Design by Laurie · Laurie Lebunetelle, entrepreneuse individuelle (micro-entreprise)</span>
+    <span>Création de sites internet · Design web · Référencement · Maintenance</span>
+    <span class="legal">Basée dans l'Aude (Occitanie) · Prestations réservées aux professionnels · SIRET 979 452 141 00026 · TVA non applicable, art. 293 B du CGI</span>
+    <nav class="legal-links" aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Politique de confidentialité</a><a href="cgv.html">Conditions générales de vente</a></nav>
+  </div>
+</footer>
+
+<script>
+// Adresses des sites : à compléter
+const SITES = { creaju: "https://creaju.fr", onlydje: "https://www.xn--onlydj-gva.fr", prevention: "" };
+
+// Menu sur téléphone
+const menuBtn = document.getElementById("menu-btn"), menu = document.getElementById("menu");
+menuBtn.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }));
+
+// Réalisations : défilement sur téléphone
+const works = document.querySelector(".works");
+const step = () => (works.querySelector(".work")?.offsetWidth || 300) + 16;
+document.getElementById("works-prev").addEventListener("click", () => works.scrollBy({ left: -step(), behavior: "smooth" }));
+document.getElementById("works-next").addEventListener("click", () => works.scrollBy({ left: step(), behavior: "smooth" }));
+works.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") works.scrollBy({ left: step(), behavior: "smooth" });
+  if (e.key === "ArrowLeft") works.scrollBy({ left: -step(), behavior: "smooth" });
+});
+
+// Formulaire : coller ici l'adresse Formspree (ex. "https://formspree.io/f/xxxxxx") une fois le site en ligne
+const FORM_ENDPOINT = "https://formspree.io/f/xqpqrgnl";
+const form = document.getElementById("form"), msg = document.getElementById("form-msg");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const missing = [...form.querySelectorAll("[required]")].find(el => !el.value.trim() || (el.type === "email" && !el.checkValidity()));
+  if (missing) { msg.textContent = "Merci de remplir votre nom, une adresse e-mail valide et vos premières idées."; missing.focus(); return; }
+  if (!FORM_ENDPOINT) { msg.textContent = "L'envoi sera activé à la mise en ligne du site. En attendant, écrivez-moi à l'adresse ci-dessous."; return; }
+  msg.textContent = "Envoi en cours…";
+  try {
+    const r = await fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+    if (!r.ok) throw 0;
+    form.reset(); msg.textContent = "Merci ! Votre demande est bien envoyée, je vous recontacte très vite.";
+  } catch (err) { msg.textContent = "L'envoi n'a pas fonctionné. Réessayez ou écrivez-moi à l'adresse ci-dessous."; }
+});
+
+(function(){
+  const box = document.getElementById("bento"); if (!box) return;
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => box.classList.toggle("live", es[0].isIntersecting), { threshold: .15 }).observe(box);
+  else box.classList.add("live");
+})();
+document.querySelectorAll(".work").forEach(a => {
+  const url = SITES[a.dataset.site];
+  if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  else { a.querySelector(".go").textContent = "Lien bientôt disponible"; }
+});
+// Avis publiés : ajouter ici les avis validés (nom, activite, note de 1 à 5, texte). Tant que la liste est vide, seul le formulaire s'affiche.
+const AVIS = [];
+(function(){
+  const box = document.getElementById("reviews"); if (!box || !AVIS.length) return;
+  document.getElementById("avis-title").textContent = "Ils m'ont fait confiance";
+  document.getElementById("avis-intro").textContent = "Vous avez travaillé avec moi ? Vous pouvez aussi laisser votre avis ci-dessous.";
+  AVIS.forEach(a => {
+    const c = document.createElement("figure"); c.className = "review"; c.style.margin = "0";
+    const s = document.createElement("div"); s.className = "stars-out"; s.setAttribute("aria-label", "Note : " + a.note + " sur 5"); s.textContent = "\u2605".repeat(a.note) + "\u2606".repeat(5 - a.note);
+    const q = document.createElement("blockquote"); q.textContent = a.texte;
+    const w = document.createElement("cite"); w.textContent = a.nom;
+    if (a.activite) { const sm = document.createElement("small"); sm.textContent = a.activite; w.appendChild(sm); }
+    c.append(s, q, w); box.appendChild(c);
+  });
+  box.hidden = false;
+})();
+(function(){
+  const f = document.getElementById("avis-form"), m = document.getElementById("avis-msg"); if (!f) return;
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const bad = [...f.querySelectorAll("[required]")].find(el => (el.type === "checkbox" ? !el.checked : !el.value.trim()) || (el.type === "email" && !el.checkValidity()));
+    if (bad) { m.textContent = "Merci de remplir votre nom, votre e-mail, votre avis et d'accepter sa publication."; bad.focus(); return; }
+    m.textContent = "Envoi en cours…";
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
+      if (!r.ok) throw 0;
+      f.reset(); m.textContent = "Merci beaucoup pour votre avis !";
+    } catch (err) { m.textContent = "L'envoi n'a pas fonctionné. Réessayez ou écrivez-moi par e-mail."; }
+  });
+})();
+const btn = document.getElementById("copy"), ok = document.getElementById("copied"), mail = document.getElementById("mail");
+btn.addEventListener("click", () => {
+  const done = () => { ok.hidden = false; setTimeout(() => ok.hidden = true, 2500); };
+  try {
+    navigator.clipboard.writeText(mail.textContent).then(done).catch(selectIt);
+  } catch (e) { selectIt(); }
+  function selectIt(){ const r = document.createRange(); r.selectNodeContents(mail); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+</script>
+</body>
+</html>
