@@ -285,9 +285,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 @keyframes down{0%,26%{transform:translateY(-27px)}52%,88%{transform:translateY(0)}98%,100%{transform:translateY(-27px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes tick{0%,8%{stroke-dashoffset:1}22%,86%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:1}}
-/* FAQ et avis */
-#faq .section-head,#avis .section-head{margin-inline:auto;text-align:center;justify-items:center}
-.faq,.avis-form{margin-inline:auto}
+/* FAQ */
+#faq .section-head{margin-inline:auto;text-align:center;justify-items:center}
+.faq{margin-inline:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .faq{display:grid;gap:.75rem;max-width:46rem}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 1.3rem}
@@ -297,23 +297,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq summary:focus-visible{outline:2px solid var(--rose-deep);outline-offset:2px;border-radius:8px}
 .faq details p{color:var(--muted);padding:0 0 1.2rem;max-width:40rem}
-.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;margin-bottom:1.6rem}
-.review{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.4rem;display:grid;gap:.7rem;align-content:start}
-.review .stars-out{color:var(--rose-deep);letter-spacing:.1em}
-.review blockquote{margin:0;color:var(--ink)}
-.review cite{font-style:normal;font-weight:600;font-size:.92rem}
-.review cite small{display:block;font-weight:400;color:var(--muted)}
-.avis-form{max-width:46rem}
-fieldset.stars{border:0;padding:0;margin:0}
-.stars legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:.3rem}
-.starrow{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;position:relative}
-.starrow input{position:absolute;opacity:0;width:1px;height:1px}
-.starrow label{font-size:2rem;line-height:1;color:var(--line);cursor:pointer;padding:0 .12rem}
-.starrow label:hover,.starrow label:hover ~ label,.starrow input:checked ~ label{color:var(--rose-deep)}
-.starrow input:focus-visible + label{outline:2px solid var(--rose-deep);outline-offset:2px;border-radius:6px}
-.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;grid-column:1/-1}
-.consent input{margin-top:.25rem;flex:none}
-@media (max-width:640px){.avis-form{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.ill *{animation:none!important}.tile{transition:none!important}.btn:hover,.work:hover .thumb{transform:none}}
 @media(max-width:380px){.logo{gap:.35rem;padding:.25rem .55rem .25rem .35rem}.logo svg{width:28px;height:28px}.logo .w{font-size:.62rem;letter-spacing:.04em}.logo .s{font-size:1.05rem}}
 </style>
@@ -606,41 +589,6 @@ fieldset.stars{border:0;padding:0;margin:0}
   </section>
 </main>
 
-  <section class="band alt" id="avis">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Avis</p>
-        <h2 id="avis-title">Votre avis compte</h2>
-        <p id="avis-intro">Vous avez travaillé avec moi ? Racontez-moi comment s'est passée votre expérience. Avec votre accord, votre avis pourra être publié ici.</p>
-      </div>
-      <div class="reviews" id="reviews" hidden></div>
-      <form class="form avis-form" id="avis-form" novalidate>
-        <input type="hidden" name="_subject" value="Nouvel avis client depuis le site Web Design by Laurie">
-        <div class="hp" aria-hidden="true"><label for="a-gotcha">Ne pas remplir</label><input id="a-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-        <div class="field"><label for="a-nom">Nom et prénom</label><input id="a-nom" name="nom" autocomplete="name" required></div>
-        <div class="field"><label for="a-activite">Entreprise ou activité</label><input id="a-activite" name="activite"></div>
-        <div class="field"><label for="a-email">E-mail <small>(non publié, pour vérifier votre avis)</small></label><input id="a-email" name="email" type="email" autocomplete="email" required></div>
-        <fieldset class="field stars"><legend>Votre note</legend>
-          <div class="starrow">
-            <input type="radio" id="st5" name="note" value="5"><label for="st5" title="5 sur 5"><span class="sr">5 sur 5</span>&#9733;</label>
-            <input type="radio" id="st4" name="note" value="4"><label for="st4" title="4 sur 5"><span class="sr">4 sur 5</span>&#9733;</label>
-            <input type="radio" id="st3" name="note" value="3"><label for="st3" title="3 sur 5"><span class="sr">3 sur 5</span>&#9733;</label>
-            <input type="radio" id="st2" name="note" value="2"><label for="st2" title="2 sur 5"><span class="sr">2 sur 5</span>&#9733;</label>
-            <input type="radio" id="st1" name="note" value="1"><label for="st1" title="1 sur 5"><span class="sr">1 sur 5</span>&#9733;</label>
-          </div>
-        </fieldset>
-        <div class="field full"><label for="a-avis">Votre avis</label><textarea id="a-avis" name="avis" required></textarea></div>
-        <label class="consent full"><input type="checkbox" name="accord_publication" value="oui" required><span>J'accepte que mon avis soit publié sur ce site, avec mon nom et mon activité.</span></label>
-        <div class="form-foot">
-          <button class="btn primary" type="submit">Envoyer mon avis</button>
-          <span class="form-msg" id="avis-msg" role="status"></span>
-        </div>
-        <p class="form-note">Les avis sont relus avant d'être publiés. Vos informations ne servent qu'à traiter votre avis : <a href="confidentialite.html">politique de confidentialité</a>.</p>
-      <p class="form-note">Règle de publication : seuls des avis de clients ayant réellement travaillé avec moi sont publiés. Ils ne sont ni rémunérés ni retouchés, et je ne fais pas de tri pour ne garder que les avis positifs. Un avis n'est refusé que s'il est injurieux, hors sujet ou s'il ne vient pas d'un client. Vous pouvez demander sa modification ou son retrait à tout moment.</p>
-      </form>
-    </div>
-  </section>
-
 <footer>
   <div class="wrap">
     <div class="flogo" role="img" aria-label="Logo Web Design by Laurie"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="8" width="30" height="30" rx="8" fill="#f1e8e1"/><rect x="45" y="8" width="30" height="30" rx="8" fill="#f3d5d3"/><rect x="82" y="8" width="30" height="30" rx="8" fill="#f1e8e1"/><rect x="8" y="45" width="30" height="30" rx="8" fill="#f3d5d3"/><rect x="45" y="45" width="30" height="30" rx="8" fill="#b19e92"/><rect x="82" y="45" width="30" height="30" rx="8" fill="#f3d5d3"/><rect x="8" y="82" width="30" height="30" rx="8" fill="#f1e8e1"/><rect x="45" y="82" width="30" height="30" rx="8" fill="#f3d5d3"/><rect x="88" y="88" width="30" height="30" rx="8" fill="#c98d8b"/></svg><span class="w">Web Design</span><span class="s">by Laurie</span></div>
@@ -699,36 +647,6 @@ document.querySelectorAll(".work").forEach(a => {
   if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
   else { a.querySelector(".go").textContent = "Lien bientôt disponible"; }
 });
-// Avis publiés : ajouter ici les avis validés (nom, activite, note de 1 à 5, texte). Tant que la liste est vide, seul le formulaire s'affiche.
-const AVIS = [];
-(function(){
-  const box = document.getElementById("reviews"); if (!box || !AVIS.length) return;
-  document.getElementById("avis-title").textContent = "Ils m'ont fait confiance";
-  document.getElementById("avis-intro").textContent = "Vous avez travaillé avec moi ? Vous pouvez aussi laisser votre avis ci-dessous.";
-  AVIS.forEach(a => {
-    const c = document.createElement("figure"); c.className = "review"; c.style.margin = "0";
-    const s = document.createElement("div"); s.className = "stars-out"; s.setAttribute("aria-label", "Note : " + a.note + " sur 5"); s.textContent = "\u2605".repeat(a.note) + "\u2606".repeat(5 - a.note);
-    const q = document.createElement("blockquote"); q.textContent = a.texte;
-    const w = document.createElement("cite"); w.textContent = a.nom;
-    if (a.activite) { const sm = document.createElement("small"); sm.textContent = a.activite; w.appendChild(sm); }
-    c.append(s, q, w); box.appendChild(c);
-  });
-  box.hidden = false;
-})();
-(function(){
-  const f = document.getElementById("avis-form"), m = document.getElementById("avis-msg"); if (!f) return;
-  f.addEventListener("submit", async e => {
-    e.preventDefault();
-    const bad = [...f.querySelectorAll("[required]")].find(el => (el.type === "checkbox" ? !el.checked : !el.value.trim()) || (el.type === "email" && !el.checkValidity()));
-    if (bad) { m.textContent = "Merci de remplir votre nom, votre e-mail, votre avis et d'accepter sa publication."; bad.focus(); return; }
-    m.textContent = "Envoi en cours…";
-    try {
-      const r = await fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
-      if (!r.ok) throw 0;
-      f.reset(); m.textContent = "Merci beaucoup pour votre avis !";
-    } catch (err) { m.textContent = "L'envoi n'a pas fonctionné. Réessayez ou écrivez-moi par e-mail."; }
-  });
-})();
 const btn = document.getElementById("copy"), ok = document.getElementById("copied"), mail = document.getElementById("mail");
 btn.addEventListener("click", () => {
   const done = () => { ok.hidden = false; setTimeout(() => ok.hidden = true, 2500); };
